@@ -22,11 +22,20 @@ class DesktopAppUpdaterTest {
 
     private val body = ByteArray(200_000) { (it % 251).toByte() }
     private var requests = 0
+    private var brokenRequests = 0
+    private var sent = 0
     private val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
         createContext("/app.msi") { exchange ->
             requests++
-            exchange.sendResponseHeaders(200, body.size.toLong())
-            exchange.responseBody.use { it.write(body) }
+            val from = exchange.requestHeaders.getFirst("Range")
+                ?.removePrefix("bytes=")?.removeSuffix("-")?.toInt() ?: 0
+            val rest = body.copyOfRange(from, body.size)
+            exchange.sendResponseHeaders(if (from > 0) 206 else 200, rest.size.toLong())
+            val cut = requests <= brokenRequests
+            exchange.responseBody.write(rest, 0, if (cut) CHUNK else rest.size)
+            exchange.responseBody.flush()
+            sent += if (cut) CHUNK else rest.size
+            exchange.close()
         }
         start()
     }
@@ -63,6 +72,15 @@ class DesktopAppUpdaterTest {
     }
 
     @Test
+    fun `a broken download goes on from where it stopped`() = runBlocking {
+        brokenRequests = 2
+        assertTrue(updater().prepare(release()))
+        assertEquals(3, requests)
+        assertEquals(body.size, sent)
+        assertEquals(listOf("2.0.0.msi"), folder.root.list()?.toList())
+    }
+
+    @Test
     fun `anything that does not match the release is refused`() = runBlocking {
         val good = release().assets.single()
         listOf(
@@ -80,7 +98,7 @@ class DesktopAppUpdaterTest {
 
     @Test
     fun `a copy that cannot replace itself downloads nothing`() = runBlocking {
-        assertFalse(DesktopAppUpdater(folder.root, "1.0.0", null, InstallerDownloader(base)).prepare(release()))
+        assertFalse(DesktopAppUpdater(folder.root, "1.0.0", null, InstallerDownloader(base, 0)).prepare(release()))
         assertEquals(0, requests)
     }
 
@@ -95,7 +113,7 @@ class DesktopAppUpdaterTest {
         directory = folder.root,
         currentVersion = "1.0.0",
         launcher = { file, restart -> launches += file.name to restart },
-        downloader = InstallerDownloader(base)
+        downloader = InstallerDownloader(base, 0)
     )
 
     private fun release(
@@ -105,4 +123,8 @@ class DesktopAppUpdaterTest {
 
     private fun sha256(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes)
         .joinToString("") { "%02x".format(it) }
+
+    private companion object {
+        const val CHUNK = 50_000
+    }
 }

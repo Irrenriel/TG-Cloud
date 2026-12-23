@@ -81,7 +81,9 @@ class DesktopAppUpdater(
         ?.firstOrNull { it.name.endsWith(".msi", ignoreCase = true) }
 
     private fun removeInstallers(except: File) {
-        directory.listFiles { file -> file.extension == "msi" && file != except }.orEmpty().forEach(File::delete)
+        directory.listFiles { file -> file.extension in setOf("msi", "part") }.orEmpty()
+            .filterNot { it.name.removeSuffix(InstallerDownloader.PARTIAL_SUFFIX) == except.name }
+            .forEach(File::delete)
     }
 
     private companion object {

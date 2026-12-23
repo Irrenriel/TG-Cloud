@@ -1,7 +1,7 @@
 # Modified for TG-Cloud, a fork of TeleDrive.
 [versions]
 #noinspection UnusedVersionCatalogEntry
-appVersion = "1.9.0"
+appVersion = "1.9.1"
 #noinspection UnusedVersionCatalogEntry
 appVersionCode = "15"
 
