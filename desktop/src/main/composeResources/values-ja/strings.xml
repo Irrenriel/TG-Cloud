@@ -1,7 +1,8 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
-    <string name="app_already_running">TeleDrive はすでに実行中です。</string>
+    <string name="app_name">TG-Cloud</string>
+    <string name="app_already_running">TG-Cloud はすでに実行中です。</string>
 
     <!-- Navigation -->
     <string name="nav_files">ファイル</string>
@@ -75,11 +76,11 @@
     <string name="transfer_error_verify_failed">ダウンロードしたファイルが元のファイルと一致しません。もう一度ダウンロードしてください。</string>
     <string name="transfer_error_unexpected">予期しないエラーにより転送が停止しました。もう一度お試しください。</string>
     <string name="transfer_error_destination_full">ダウンロード先の空き容量が不足しています。%1$s 必要です。</string>
-    <string name="transfer_error_cache_full">TeleDrive の一時ファイル用の空き容量が不足しています。%1$s 必要です。</string>
-    <string name="tray_open">TeleDrive を開く</string>
+    <string name="transfer_error_cache_full">TG-Cloud の一時ファイル用の空き容量が不足しています。%1$s 必要です。</string>
+    <string name="tray_open">TG-Cloud を開く</string>
     <string name="tray_back_up_now">今すぐバックアップ</string>
     <string name="tray_quit">終了</string>
-    <string name="tray_running_title">TeleDrive は実行中です</string>
+    <string name="tray_running_title">TG-Cloud は実行中です</string>
     <string name="tray_running_message">バックアップと転送はバックグラウンドで続行されます。トレイアイコンから開くか終了できます。</string>
     <string name="tray_update_message">%1$s %2$s をダウンロードできます</string>
     <string name="tray_update_title">アップデートのお知らせ</string>

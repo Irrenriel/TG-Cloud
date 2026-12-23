@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.platform
 
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -29,6 +30,8 @@ interface PlatformCapabilities {
     val usesPointerSelection: Boolean
 
     val usesRemoteControl: Boolean
+
+    val supportsFolderPages: Boolean get() = false
 }
 
 val LocalPlatformCapabilities = staticCompositionLocalOf<PlatformCapabilities> {

@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
@@ -53,6 +54,7 @@ import com.drdisagree.teledrive.desktop.ui.FullscreenController
 import com.drdisagree.teledrive.desktop.ui.LocalFullscreenController
 import com.drdisagree.teledrive.desktop.ui.ProvideDesktopPlatformActions
 import com.drdisagree.teledrive.desktop.ui.drawable
+import com.drdisagree.teledrive.desktop.update.DesktopAppUpdater
 import com.drdisagree.teledrive.desktop.window.WindowsFullscreen
 import com.drdisagree.teledrive.desktop.window.WindowsTitleBar
 import com.drdisagree.teledrive.domain.model.AppTheme
@@ -120,6 +122,7 @@ fun main(args: Array<String>) {
     )
 
     backgroundScope.launch {
+        runCatching { getKoin().get<DesktopAppUpdater>().removeInstalled() }
         runCatching { getKoin().get<TransferRepository>().recoverOrphanedTransfers() }
         runCatching { getKoin().get<FileRepository>().sweepImportOrphans() }
         runCatching { getKoin().get<FolderOwnershipRepair>().refileStrayFiles() }
@@ -182,8 +185,19 @@ fun main(args: Array<String>) {
             }
         }
 
+        val updater = remember { getKoin().get<DesktopAppUpdater>() }
+        val quit: () -> Unit = {
+            updater.installOnExit()
+            exitApplication()
+        }
+
+        LaunchedEffect(Unit) {
+            updater.exitRequested.first { it }
+            exitApplication()
+        }
+
         LaunchedEffect(windowVisible, keepRunning) {
-            if (!windowVisible && keepRunning == false) exitApplication()
+            if (!windowVisible && keepRunning == false) quit()
         }
 
         val launcherIcon by remember {
@@ -219,7 +233,7 @@ fun main(args: Array<String>) {
                         }
                     })
                     Separator()
-                    Item(stringResource(DesktopRes.string.tray_quit), onClick = ::exitApplication)
+                    Item(stringResource(DesktopRes.string.tray_quit), onClick = quit)
                 }
             )
         }
@@ -232,7 +246,7 @@ fun main(args: Array<String>) {
                         trayState.sendNotification(Notification(hintTitle, hintMessage))
                     }
                 } else {
-                    exitApplication()
+                    quit()
                 }
             },
             visible = windowVisible,

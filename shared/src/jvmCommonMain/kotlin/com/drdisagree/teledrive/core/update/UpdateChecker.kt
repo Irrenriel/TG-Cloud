@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.core.update
 
 import com.drdisagree.teledrive.core.common.SafeLog
@@ -12,12 +13,16 @@ import java.net.URL
  * page.
  */
 class UpdateChecker(
-    private val currentVersion: String
+    private val currentVersion: String,
+    private val repository: String = AppLinks.UPDATE_REPOSITORY,
+    private val api: String = GITHUB_API
 ) {
 
     private val json = Json { ignoreUnknownKeys = true }
 
     suspend fun newerRelease(): Result<AppRelease?> = withContext(Dispatchers.IO) {
+        if (repository.isBlank()) return@withContext Result.success(null)
+
         val release = runCatching {
             json.decodeFromString(GitHubRelease.serializer(), fetchLatest())
         }.getOrElse {
@@ -27,19 +32,20 @@ class UpdateChecker(
 
         if (release.draft || release.preRelease) return@withContext Result.success(null)
         val latest = release.tag.removePrefix("v").trim()
-        if (!isNewer(latest, currentVersion)) return@withContext Result.success(null)
+        if (!AppVersions.isNewer(latest, currentVersion)) return@withContext Result.success(null)
 
         Result.success(
             AppRelease(
                 version = latest,
                 notes = release.body.orEmpty().trim(),
-                pageUrl = release.pageUrl
+                pageUrl = release.pageUrl,
+                assets = release.assets.mapNotNull(GitHubAsset::toReleaseAsset)
             )
         )
     }
 
     private fun fetchLatest(): String {
-        val connection = (URL(RELEASES_URL).openConnection() as HttpURLConnection).apply {
+        val connection = (URL("$api/repos/$repository/releases/latest").openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
             connectTimeout = TIMEOUT_MS
             readTimeout = TIMEOUT_MS
@@ -57,29 +63,10 @@ class UpdateChecker(
         }
     }
 
-    /** Compares dotted numbers so 1.10 counts as newer than 1.9. */
-    private fun isNewer(candidate: String, current: String): Boolean {
-        val left = candidate.numbers()
-        val right = current.removePrefix("v").numbers()
-        if (left.isEmpty()) return false
-
-        for (index in 0 until maxOf(left.size, right.size)) {
-            val a = left.getOrElse(index) { 0 }
-            val b = right.getOrElse(index) { 0 }
-            if (a != b) return a > b
-        }
-
-        return false
-    }
-
-    private fun String.numbers(): List<Int> = split('.', '-', '_')
-        .mapNotNull { part -> part.takeWhile(Char::isDigit).toIntOrNull() }
-
     private companion object {
         const val TAG = "UpdateChecker"
-        const val RELEASES_URL =
-            "https://api.github.com/repos/Mahmud0808/TeleDrive/releases/latest"
-        const val USER_AGENT = "TeleDrive"
+        const val GITHUB_API = "https://api.github.com"
+        const val USER_AGENT = "TG-Cloud"
         const val TIMEOUT_MS = 15_000
     }
 }

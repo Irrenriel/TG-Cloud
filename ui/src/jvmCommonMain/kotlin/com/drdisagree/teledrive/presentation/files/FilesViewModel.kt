@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.files
 
 import androidx.lifecycle.SavedStateHandle
@@ -18,6 +19,7 @@ import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.FolderPage
 import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.domain.repository.FileRepository
@@ -261,9 +263,60 @@ class FilesViewModel(
             showArchived = archived,
             loaded = true,
             folderGone = folderId != null && (folder == null || folder.isTrashed),
+            page = folder?.page,
+            cover = folder?.cover,
             capabilities = capabilities
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FilesUiState())
+
+    private val _pageAsFiles = MutableStateFlow(false)
+    val pageAsFiles: StateFlow<Boolean> = _pageAsFiles.asStateFlow()
+
+    /** Null until the folder's files are known, so a page never flashes as empty. */
+    val pageFiles: StateFlow<List<DriveFile>?> = currentFolder
+        .map { it?.page }
+        .distinctUntilChanged()
+        .flatMapLatest { page ->
+            if (page == null) {
+                flowOf(null)
+            } else {
+                querySpec.flatMapLatest(fileRepository::observeFiles).map(page::arrange)
+            }
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun showPageAsFiles(asFiles: Boolean) {
+        clearSelection()
+        _pageAsFiles.value = asFiles
+    }
+
+    fun createPage() {
+        val id = folderId ?: return
+        viewModelScope.launch {
+            val files = fileRepository.observeFiles(querySpec.first()).first()
+            fileRepository.setFolderPage(id, FolderPage.of(files))
+            showPageAsFiles(false)
+        }
+    }
+
+    fun removePage() {
+        val id = folderId ?: return
+        viewModelScope.launch { fileRepository.setFolderPage(id, null) }
+    }
+
+    fun movePageBlock(fileId: String, by: Int) {
+        val id = folderId ?: return
+        val order = pageFiles.value.orEmpty().map { it.id }.toMutableList()
+        val from = order.indexOf(fileId)
+        val to = from + by
+        if (from !in order.indices || to !in order.indices) return
+
+        order.add(to, order.removeAt(from))
+        viewModelScope.launch { fileRepository.setFolderPage(id, FolderPage(order)) }
+    }
+
+    suspend fun readNote(fileId: String): String? =
+        (fileRepository.readNote(fileId) as? AppResult.Success)?.value
 
     private var folderGoneNoticed = false
 
@@ -581,6 +634,11 @@ class FilesViewModel(
     fun setFolderIcon(id: String, icon: String?) {
         clearSelection()
         viewModelScope.launch { fileRepository.setFolderIcon(id, icon) }
+    }
+
+    fun setFolderCover(id: String, fileId: String?) {
+        clearSelection()
+        viewModelScope.launch { fileRepository.setFolderCover(id, fileId) }
     }
 
     fun moveSelected(targetFolderId: String?) {

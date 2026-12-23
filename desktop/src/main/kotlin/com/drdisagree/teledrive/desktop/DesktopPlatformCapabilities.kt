@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.desktop
 
 import com.drdisagree.teledrive.desktop.network.DesktopNetworkMonitor
@@ -30,4 +31,6 @@ class DesktopPlatformCapabilities(networkMonitor: DesktopNetworkMonitor) : Platf
     override val usesRemoteControl: Boolean = false
 
     override val usesPointerSelection: Boolean = true
+
+    override val supportsFolderPages: Boolean = true
 }

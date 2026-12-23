@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.settings
 
 import androidx.compose.foundation.layout.Arrangement
@@ -8,7 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Coffee
@@ -39,8 +39,7 @@ import com.drdisagree.teledrive.resources.about_section_updates
 import com.drdisagree.teledrive.resources.about_source_code
 import com.drdisagree.teledrive.resources.about_source_code_summary
 import com.drdisagree.teledrive.resources.about_tagline
-import com.drdisagree.teledrive.resources.about_telegram
-import com.drdisagree.teledrive.resources.about_telegram_summary
+import com.drdisagree.teledrive.resources.about_update_downloading
 import com.drdisagree.teledrive.resources.about_update_ready
 import com.drdisagree.teledrive.resources.about_version
 import com.drdisagree.teledrive.resources.app_name
@@ -55,7 +54,7 @@ import com.drdisagree.teledrive.presentation.components.UpdateDialog
 fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
     val urlOpener = LocalUrlOpener.current
     val updateState by viewModel.updateState.collectAsStateWithLifecycle()
-    val checking = updateState is UpdateState.Checking
+    val checking = updateState.busy
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -104,6 +103,7 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
                     )
 
                     UpdateState.Checking -> stringResource(Res.string.about_checking)
+                    UpdateState.Downloading -> stringResource(Res.string.about_update_downloading)
                     UpdateState.Idle -> stringResource(Res.string.about_check_updates_summary)
                 },
                 onClick = { if (!checking) viewModel.checkForUpdates() },
@@ -139,15 +139,6 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
 
         add {
             SettingsClickRow(
-                title = stringResource(Res.string.about_telegram),
-                icon = Icons.AutoMirrored.Filled.Send,
-                subtitle = stringResource(Res.string.about_telegram_summary),
-                onClick = { urlOpener.open(AppLinks.TELEGRAM) }
-            )
-        }
-
-        add {
-            SettingsClickRow(
                 title = stringResource(Res.string.about_donate),
                 icon = Icons.Filled.Coffee,
                 subtitle = stringResource(Res.string.about_donate_summary),
@@ -165,6 +156,7 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
                 viewModel.dismissUpdate()
                 urlOpener.open(available.release.pageUrl)
             },
+            onInstall = viewModel::installUpdate,
             onDismiss = viewModel::dismissUpdate
         )
     }

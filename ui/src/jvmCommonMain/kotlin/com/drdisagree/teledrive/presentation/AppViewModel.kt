@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation
 
 import androidx.lifecycle.ViewModel
@@ -7,6 +8,7 @@ import com.drdisagree.teledrive.core.security.AppLockManager
 import com.drdisagree.teledrive.core.telegram.TelegramAuthState
 import com.drdisagree.teledrive.core.transfer.DamagedUploads
 import com.drdisagree.teledrive.core.update.AppRelease
+import com.drdisagree.teledrive.core.update.AppUpdater
 import com.drdisagree.teledrive.core.update.UpdateChecker
 import com.drdisagree.teledrive.core.update.UpdateNotices
 import com.drdisagree.teledrive.data.repository.LocalDataWiper
@@ -52,7 +54,8 @@ class AppViewModel(
     private val updateChecker: UpdateChecker,
     private val damagedUploads: DamagedUploads,
     private val powerSaveMonitor: PowerSaveMonitor,
-    private val updateNotices: UpdateNotices
+    private val updateNotices: UpdateNotices,
+    private val appUpdater: AppUpdater
 ) : ViewModel() {
 
     val damagedUploadNames: StateFlow<List<String>> = damagedUploads.pending
@@ -110,7 +113,7 @@ class AppViewModel(
         checkForUpdate()
 
         updateNotices.found
-            .onEach { release -> _pendingUpdate.value = release }
+            .onEach { release -> offer(release) }
             .launchIn(viewModelScope)
 
         telegramAuthRepository.sessionRevoked
@@ -197,8 +200,13 @@ class AppViewModel(
             val release = updateChecker.newerRelease().getOrElse { return@launch }
             settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
             if (!force && release?.version == prefs.skippedUpdateVersion) return@launch
-            _pendingUpdate.value = release
+            if (release == null) _pendingUpdate.value = null else offer(release)
         }
+    }
+
+    /** Asks only once the installer is in place, so accepting it takes a moment. */
+    private suspend fun offer(release: AppRelease) {
+        _pendingUpdate.value = release.copy(readyToInstall = appUpdater.prepare(release))
     }
 
     fun resetSession() {
@@ -221,8 +229,9 @@ class AppViewModel(
         }
     }
 
-    fun dismissUpdate() {
+    fun dismissUpdate(install: Boolean = false) {
         _pendingUpdate.value = null
+        if (install) appUpdater.installAndRestart()
     }
 
     fun dismissDamagedUploads() = damagedUploads.dismiss()

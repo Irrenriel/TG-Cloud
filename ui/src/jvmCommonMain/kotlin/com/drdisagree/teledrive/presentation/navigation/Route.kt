@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.navigation
 
 import kotlinx.serialization.Serializable
@@ -44,8 +45,14 @@ sealed interface Route {
         val showHidden: Boolean = false,
         val showArchived: Boolean = false,
         val sortField: String? = null,
-        val sortDescending: Boolean = false
-    ) : Route
+        val sortDescending: Boolean = false,
+        val startAtMs: Long = RESUME
+    ) : Route {
+
+        companion object {
+            const val RESUME = -1L
+        }
+    }
 
     @Serializable
     data object Transfers : Route

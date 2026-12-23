@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.components
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -65,7 +66,7 @@ fun FolderGridItem(
                 .aspectRatio(1f),
             contentAlignment = Alignment.Center
         ) {
-            FolderGlyph(icon = folder.icon, modifier = Modifier.size(48.dp))
+            FolderCover(folder = folder, iconSize = 48.dp, modifier = Modifier.matchParentSize())
 
             if (checked) {
                 Icon(

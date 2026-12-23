@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.settings
 
 import androidx.lifecycle.ViewModel
@@ -15,6 +16,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramUser
 import com.drdisagree.teledrive.core.transfer.BackupGate
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
+import com.drdisagree.teledrive.core.update.AppUpdater
 import com.drdisagree.teledrive.core.update.UpdateChecker
 import com.drdisagree.teledrive.data.repository.LocalDataWiper
 import com.drdisagree.teledrive.domain.model.BackupTrigger
@@ -82,6 +84,7 @@ class SettingsViewModel(
     private val transferScheduler: TransferScheduler,
     val permissionChecker: PermissionChecker,
     private val updateChecker: UpdateChecker,
+    private val appUpdater: AppUpdater,
     private val debugLogRecorder: DebugLogRecorder,
     private val spaceCleanupScheduler: SpaceCleanupScheduler,
     private val transferRepository: TransferRepository,
@@ -419,7 +422,7 @@ class SettingsViewModel(
     }
 
     fun checkForUpdates() {
-        if (_updateState.value is UpdateState.Checking) return
+        if (_updateState.value.busy) return
 
         viewModelScope.launch {
             _updateState.value = UpdateState.Checking
@@ -437,9 +440,15 @@ class SettingsViewModel(
                 _messages.tryEmit(UiText.Resource(Res.string.about_no_update))
                 UpdateState.Idle
             } else {
-                UpdateState.Available(release)
+                _updateState.value = UpdateState.Downloading
+                UpdateState.Available(release.copy(readyToInstall = appUpdater.prepare(release)))
             }
         }
+    }
+
+    fun installUpdate() {
+        dismissUpdate()
+        appUpdater.installAndRestart()
     }
 
     fun dismissUpdate() {

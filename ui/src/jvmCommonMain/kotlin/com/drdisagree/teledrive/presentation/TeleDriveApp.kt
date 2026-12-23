@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation
 
 import androidx.compose.foundation.background
@@ -174,7 +175,8 @@ fun TeleDriveApp(
                         viewModel.dismissUpdate()
                         urlOpener.open(release.pageUrl)
                     },
-                    onDismiss = viewModel::dismissUpdate
+                    onInstall = { viewModel.dismissUpdate(install = true) },
+                    onDismiss = { viewModel.dismissUpdate() }
                 )
             }
         }

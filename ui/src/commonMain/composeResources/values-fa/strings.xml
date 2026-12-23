@@ -1,6 +1,7 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">TG-Cloud</string>
     <string name="app_backed_up">پشتیبان‌گیری شده</string>
     <string name="app_drive_recreated">درایو شما در Telegram حذف شده بود، برای همین یک درایو خالی جدید ساخته شد</string>
     <string name="app_no_results">نتیجه‌ای نیست</string>
@@ -172,8 +173,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">قفل صفحه در این دستگاه در دسترس نیست. در حال باز کردن قفل.</string>
-    <string name="lock_prompt_title">باز کردن قفل TeleDrive</string>
-    <string name="lock_screen_title">TeleDrive قفل است</string>
+    <string name="lock_prompt_title">باز کردن قفل TG-Cloud</string>
+    <string name="lock_screen_title">TG-Cloud قفل است</string>
     <string name="lock_too_many_attempts">تلاش‌های زیاد. بعداً دوباره امتحان کنید.</string>
     <string name="lock_unlock">باز کردن قفل</string>
     <string name="session_broken_action">ورود دوباره</string>
@@ -202,7 +203,7 @@
     <string name="onboarding_api_id">API ID</string>
     <string name="onboarding_api_id_number">API ID باید عدد باشد</string>
     <string name="onboarding_choose_api_dev_tools">گزینه &quot;API development tools&quot; را انتخاب کنید و یک برنامه بسازید. هر نامی قابل قبول است.</string>
-    <string name="onboarding_copy_api_keys">api_id و api_hash را در TeleDrive کپی کنید.</string>
+    <string name="onboarding_copy_api_keys">api_id و api_hash را در TG-Cloud کپی کنید.</string>
     <string name="onboarding_get_api_keys">کلیدهای API را بگیرید</string>
     <string name="onboarding_my_telegram_org">my.telegram.org</string>
     <string name="onboarding_one_time_setup_keys">راه‌اندازی یک‌باره. کلیدهای شما رمزگذاری‌شده روی همین دستگاه می‌مانند.</string>
@@ -266,7 +267,7 @@
     <string name="onboarding_allow_media">اجازه دسترسی به رسانه‌ها</string>
     <string name="onboarding_files_access_covers_documents">دسترسی به همه فایل‌ها شامل اسناد، بارگیری‌ها و پوشه‌های کارت SD است. بدون آن نمی‌توان از این پوشه‌ها پشتیبان گرفت.</string>
     <string name="onboarding_storage_access">دسترسی به حافظه</string>
-    <string name="onboarding_teledrive_needs_media_files">TeleDrive برای پشتیبان‌گیری به رسانه‌ها و فایل‌های شما، و برای نمایش پیشرفت انتقال به اعلان‌ها نیاز دارد.</string>
+    <string name="onboarding_teledrive_needs_media_files">TG-Cloud برای پشتیبان‌گیری به رسانه‌ها و فایل‌های شما، و برای نمایش پیشرفت انتقال به اعلان‌ها نیاز دارد.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">%1$d فایل در این کانال</string>
@@ -643,7 +644,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">یکی بسازید تا TeleDrive فایل‌هایتان را در آن کانال خصوصی ذخیره کند.</string>
+    <string name="channels_create_one_teledrive_store">یکی بسازید تا TG-Cloud فایل‌هایتان را در آن کانال خصوصی ذخیره کند.</string>
     <string name="channels_creates_private_channel_account">یک کانال خصوصی در حساب شما می‌سازد. نام به شما کمک می‌کند درایوها را از هم تشخیص دهید.</string>
     <string name="channels_creating_drive">در حال ساختن درایو</string>
     <string name="channels_delete_confirm_hint">برای تأیید %1$s را تایپ کنید</string>
@@ -761,7 +762,7 @@
     <string name="settings_free_up_space_started">در حال آزاد کردن فضا در پس‌زمینه</string>
     <string name="settings_free_up_space_title">%1$s آزاد شود؟</string>
     <string name="settings_keep_folder_structure">حفظ ساختار پوشه‌ها</string>
-    <string name="settings_keep_folder_structure_summary">هنگام بارگیری، پوشه‌های TeleDrive شما را دوباره می‌سازد. اگر خاموش باشد، فایل‌ها مستقیماً در پوشه TeleDrive ذخیره می‌شوند.</string>
+    <string name="settings_keep_folder_structure_summary">هنگام بارگیری، پوشه‌های TG-Cloud شما را دوباره می‌سازد. اگر خاموش باشد، فایل‌ها مستقیماً در پوشه TG-Cloud ذخیره می‌شوند.</string>
     <string name="settings_auto_download">دانلود خودکار هنگام باز کردن</string>
     <string name="settings_auto_download_wifi_only">دانلود خودکار فقط با Wi-Fi</string>
     <string name="settings_delete_after_upload">حذف نسخه محلی پس از پشتیبان‌گیری</string>
@@ -839,7 +840,7 @@
     <string name="settings_pure_black">مشکی خالص</string>
     <string name="settings_pure_black_summary">در حالت تیره از پس‌زمینه مشکی استفاده شود.</string>
     <string name="settings_app_icon_note_android">برخی لانچرها با تغییر نماد، میانبر صفحه اصلی را حذف می‌کنند.</string>
-    <string name="settings_app_icon_note_desktop">نماد پنجره و نوار وظیفه را هنگام اجرای TeleDrive تغییر می‌دهد.</string>
+    <string name="settings_app_icon_note_desktop">نماد پنجره و نوار وظیفه را هنگام اجرای TG-Cloud تغییر می‌دهد.</string>
     <string name="settings_export_icon">خروجی گرفتن از آیکون</string>
     <string name="theme_dark">تیره</string>
     <string name="theme_light">روشن</string>
@@ -958,9 +959,9 @@
     <!-- Permissions -->
     <string name="permission_all_files_rationale">برای پشتیبان‌گیری از اسناد، بارگیری‌ها و پوشه‌های کارت SD لازم است</string>
     <string name="permission_all_files_title">دسترسی به همه فایل‌ها</string>
-    <string name="permission_battery_rationale">بارگذاری و همگام‌سازی را پس از بستن TeleDrive ادامه می‌دهد</string>
+    <string name="permission_battery_rationale">بارگذاری و همگام‌سازی را پس از بستن TG-Cloud ادامه می‌دهد</string>
     <string name="permission_battery_title">مصرف باتری بدون محدودیت</string>
-    <string name="permission_missing_message">TeleDrive بدون مجوز نمی‌تواند %1$s شما را بخواند.</string>
+    <string name="permission_missing_message">TG-Cloud بدون مجوز نمی‌تواند %1$s شما را بخواند.</string>
     <string name="permission_not_allowed">مجاز نیست · %1$s</string>
     <string name="permission_notifications_rationale">پیشرفت انتقال و پشتیبان‌گیری را نشان می‌دهد</string>
     <string name="permission_notifications_title">اعلان‌ها</string>

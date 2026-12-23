@@ -1,7 +1,8 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
-    <string name="app_already_running">TeleDrive از قبل در حال اجراست.</string>
+    <string name="app_name">TG-Cloud</string>
+    <string name="app_already_running">TG-Cloud از قبل در حال اجراست.</string>
 
     <!-- Navigation -->
     <string name="nav_files">فایل‌ها</string>
@@ -75,11 +76,11 @@
     <string name="transfer_error_verify_failed">فایل بارگیری‌شده با فایل اصلی یکسان نیست. دوباره بارگیری کنید.</string>
     <string name="transfer_error_unexpected">انتقال به دلیل یک خطای غیرمنتظره متوقف شد. دوباره امتحان کنید.</string>
     <string name="transfer_error_destination_full">در محل ذخیره بارگیری‌ها فضای کافی نیست. %1$s لازم است.</string>
-    <string name="transfer_error_cache_full">برای فایل‌های موقت TeleDrive فضای کافی نیست. %1$s لازم است.</string>
-    <string name="tray_open">باز کردن TeleDrive</string>
+    <string name="transfer_error_cache_full">برای فایل‌های موقت TG-Cloud فضای کافی نیست. %1$s لازم است.</string>
+    <string name="tray_open">باز کردن TG-Cloud</string>
     <string name="tray_back_up_now">پشتیبان‌گیری اکنون</string>
     <string name="tray_quit">خروج</string>
-    <string name="tray_running_title">TeleDrive هنوز در حال اجراست</string>
+    <string name="tray_running_title">TG-Cloud هنوز در حال اجراست</string>
     <string name="tray_running_message">پشتیبان‌گیری‌ها و انتقال‌ها در پس‌زمینه ادامه دارند. برای باز کردن یا خروج از نماد سینی سیستم استفاده کنید.</string>
     <string name="tray_update_message">%1$s %2$s آماده بارگیری است</string>
     <string name="tray_update_title">به‌روزرسانی موجود است</string>

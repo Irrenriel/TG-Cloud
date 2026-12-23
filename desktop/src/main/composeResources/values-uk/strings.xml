@@ -1,7 +1,8 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
-    <string name="app_already_running">TeleDrive уже запущено.</string>
+    <string name="app_name">TG-Cloud</string>
+    <string name="app_already_running">TG-Cloud уже запущено.</string>
 
     <!-- Navigation -->
     <string name="nav_files">Файли</string>
@@ -75,11 +76,11 @@
     <string name="transfer_error_verify_failed">Завантажений файл не збігається з оригіналом. Спробуйте завантажити його ще раз.</string>
     <string name="transfer_error_unexpected">Передавання зупинилося через неочікувану помилку. Спробуйте ще раз.</string>
     <string name="transfer_error_destination_full">Недостатньо вільного місця там, де зберігаються завантаження. Потрібно %1$s.</string>
-    <string name="transfer_error_cache_full">Недостатньо вільного місця для тимчасових файлів TeleDrive. Потрібно %1$s.</string>
-    <string name="tray_open">Відкрити TeleDrive</string>
+    <string name="transfer_error_cache_full">Недостатньо вільного місця для тимчасових файлів TG-Cloud. Потрібно %1$s.</string>
+    <string name="tray_open">Відкрити TG-Cloud</string>
     <string name="tray_back_up_now">Створити резервну копію зараз</string>
     <string name="tray_quit">Вийти</string>
-    <string name="tray_running_title">TeleDrive досі працює</string>
+    <string name="tray_running_title">TG-Cloud досі працює</string>
     <string name="tray_running_message">Резервне копіювання й передавання тривають у фоні. Відкрити застосунок або вийти можна через значок у треї.</string>
     <string name="tray_update_message">%1$s %2$s готовий до завантаження</string>
     <string name="tray_update_title">Доступне оновлення</string>

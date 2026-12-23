@@ -1,6 +1,7 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
+    <string name="app_name">TG-Cloud</string>
     <string name="app_backed_up">Загружено</string>
     <string name="app_drive_recreated">Ваш диск был удален в Telegram, поэтому был создан новый пустой диск</string>
     <string name="app_no_results">Нет результатов</string>
@@ -212,8 +213,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Блокировка экрана недоступна на этом устройстве. Разблокировка.</string>
-    <string name="lock_prompt_title">Разблокировать TeleDrive</string>
-    <string name="lock_screen_title">TeleDrive заблокирован</string>
+    <string name="lock_prompt_title">Разблокировать TG-Cloud</string>
+    <string name="lock_screen_title">TG-Cloud заблокирован</string>
     <string name="lock_too_many_attempts">Слишком много попыток. Попробуйте позже.</string>
     <string name="lock_unlock">Разблокировать</string>
     <string name="session_broken_action">Войти снова</string>
@@ -242,7 +243,7 @@
     <string name="onboarding_api_id">API ID</string>
     <string name="onboarding_api_id_number">API ID должен быть числом</string>
     <string name="onboarding_choose_api_dev_tools">Выберите «API development tools» и создайте приложение. Подойдёт любое название.</string>
-    <string name="onboarding_copy_api_keys">Скопируйте api_id и api_hash в TeleDrive.</string>
+    <string name="onboarding_copy_api_keys">Скопируйте api_id и api_hash в TG-Cloud.</string>
     <string name="onboarding_get_api_keys">Получить ключи API</string>
     <string name="onboarding_my_telegram_org">my.telegram.org</string>
     <string name="onboarding_one_time_setup_keys">Однократная настройка. Ключи хранятся на устройстве в зашифрованном виде.</string>
@@ -306,7 +307,7 @@
     <string name="onboarding_allow_media">Разрешить доступ к медиа</string>
     <string name="onboarding_files_access_covers_documents">Доступ ко всем файлам включает документы, загрузки и SD-карту. Без него бэкап этих папок недоступен.</string>
     <string name="onboarding_storage_access">Доступ к хранилищу</string>
-    <string name="onboarding_teledrive_needs_media_files">TeleDrive требуется доступ к вашим файлам для резервного копирования и уведомления для отображения прогресса.</string>
+    <string name="onboarding_teledrive_needs_media_files">TG-Cloud требуется доступ к вашим файлам для резервного копирования и уведомления для отображения прогресса.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">Файлов в канале: %1$d</string>
@@ -687,7 +688,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">Создайте диск, и TeleDrive будет сохранять ваши файлы в этом приватном канале.</string>
+    <string name="channels_create_one_teledrive_store">Создайте диск, и TG-Cloud будет сохранять ваши файлы в этом приватном канале.</string>
     <string name="channels_creates_private_channel_account">Создает приватный канал в вашем аккаунте. Имя помогает различать диски.</string>
     <string name="channels_creating_drive">Создание диска</string>
     <string name="channels_delete_confirm_hint">Введите %1$s для подтверждения</string>
@@ -805,7 +806,7 @@
     <string name="settings_free_up_space_started">Место освобождается в фоновом режиме</string>
     <string name="settings_free_up_space_title">Освободить %1$s?</string>
     <string name="settings_keep_folder_structure">Сохранять структуру папок</string>
-    <string name="settings_keep_folder_structure_summary">Воссоздаёт папки TeleDrive при скачивании. Если выключено, файлы сохраняются прямо в папку TeleDrive.</string>
+    <string name="settings_keep_folder_structure_summary">Воссоздаёт папки TG-Cloud при скачивании. Если выключено, файлы сохраняются прямо в папку TG-Cloud.</string>
     <string name="settings_auto_download">Автозагрузка при открытии</string>
     <string name="settings_auto_download_wifi_only">Автозагрузка только по Wi-Fi</string>
     <string name="settings_delete_after_upload">Удалять локальную копию после бэкапа</string>
@@ -883,7 +884,7 @@
     <string name="settings_pure_black">Чисто чёрный</string>
     <string name="settings_pure_black_summary">Чёрный фон в тёмной теме.</string>
     <string name="settings_app_icon_note_android">Некоторые лаунчеры удаляют ярлык с главного экрана при смене значка.</string>
-    <string name="settings_app_icon_note_desktop">Меняет значок окна и панели задач, пока TeleDrive запущен.</string>
+    <string name="settings_app_icon_note_desktop">Меняет значок окна и панели задач, пока TG-Cloud запущен.</string>
     <string name="settings_export_icon">Экспортировать значок</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_light">Светлая</string>
@@ -1002,9 +1003,9 @@
     <!-- Permissions -->
     <string name="permission_all_files_rationale">Требуется для бэкапа документов, загрузок и папок на SD-карте</string>
     <string name="permission_all_files_title">Доступ ко всем файлам</string>
-    <string name="permission_battery_rationale">Не даёт системе останавливать отправку и синхронизацию после закрытия TeleDrive</string>
+    <string name="permission_battery_rationale">Не даёт системе останавливать отправку и синхронизацию после закрытия TG-Cloud</string>
     <string name="permission_battery_title">Работа в фоне без ограничений</string>
-    <string name="permission_missing_message">TeleDrive не может прочитать %1$s без разрешения.</string>
+    <string name="permission_missing_message">TG-Cloud не может прочитать %1$s без разрешения.</string>
     <string name="permission_not_allowed">Запрещено \u00b7 %1$s</string>
     <string name="permission_notifications_rationale">Показывает прогресс передач и бэкапа</string>
     <string name="permission_notifications_title">Уведомления</string>
@@ -1032,8 +1033,8 @@
     <string name="about_check_updates">Проверить обновления</string>
     <string name="about_check_updates_summary">Сравнивает эту сборку с последним релизом</string>
     <string name="about_checking">Проверка…</string>
-    <string name="about_donate">Угостить разработчика кофе</string>
-    <string name="about_donate_summary">Поддержать разработку приложения</string>
+    <string name="about_donate">Угостить автора TeleDrive кофе</string>
+    <string name="about_donate_summary">TG-Cloud сделан на основе TeleDrive от DrDisagree</string>
     <string name="about_no_update">У вас установлена последняя версия</string>
     <string name="about_update_check_failed">Не удалось проверить обновления</string>
     <string name="about_section_project">Проект</string>
@@ -1210,4 +1211,20 @@
         <item>Радужный</item>
         <item>Фруктовый</item>
     </string-array>
+    <string name="page_create">Сделать страницей</string>
+    <string name="page_remove">Убрать оформление страницы</string>
+    <string name="page_show">Показать страницу</string>
+    <string name="page_show_files">Показать файлы</string>
+    <string name="page_arrange">Изменить порядок</string>
+    <string name="page_arrange_done">Готово</string>
+    <string name="page_move_up">Выше</string>
+    <string name="page_move_down">Ниже</string>
+    <string name="page_edit_text">Изменить текст</string>
+    <string name="page_text_failed">Не удалось загрузить текст</string>
+    <string name="page_empty">Добавьте в папку заметки, видео или документы, и они появятся здесь</string>
+    <string name="cover_set">Сделать обложкой папки</string>
+    <string name="cover_remove">Убрать обложку папки</string>
+    <string name="about_update_install">Обновить и перезапустить</string>
+    <string name="about_update_on_exit">Если нажать «Позже», обновление установится при закрытии программы.</string>
+    <string name="about_update_downloading">Обновление скачивается…</string>
 </resources>

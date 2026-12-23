@@ -4,9 +4,8 @@ Thanks for helping out. Please open an issue first for anything bigger than a sm
 
 ## Setup
 
-- JDK 21 and Android Studio
+- JDK 21 and the Android SDK (the shared modules need it to build)
 - `./gradlew :desktop:run` starts the desktop app
-- `./gradlew :android:installDebug` installs on a connected device
 
 ## Before opening a pull request
 
@@ -15,6 +14,14 @@ Thanks for helping out. Please open an issue first for anything bigger than a sm
 - Add new strings to every `values-*` folder, not only English
 - Keep one class per file and follow the existing package layout
 
-## Pull request builds
+## Releases
 
-Tests run on every pull request. Installers and APKs are built only after a maintainer adds the `build` label.
+1. Raise `appVersion` in `gradle/libs.versions.toml`
+2. Describe the changes in `RELEASE_NOTES.md`, the app shows them in the update dialog
+3. Push a tag such as `v1.9.1`
+
+GitHub Actions builds and publishes the installer. Installed copies update themselves.
+
+## Branches
+
+`main` is TG-Cloud. `master` mirrors TeleDrive and is only used to bring its changes in.

@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.preview
 
 import androidx.lifecycle.SavedStateHandle
@@ -75,6 +76,7 @@ class PreviewViewModel(
 ) : ViewModel() {
 
     private val route: Route.Preview = savedStateHandle.toRoute()
+    private var requestedStart = route.startAtMs.takeIf { it >= 0 }
 
     private val _uiState = MutableStateFlow(PreviewUiState())
     val uiState: StateFlow<PreviewUiState> = _uiState.asStateFlow()
@@ -206,7 +208,14 @@ class PreviewViewModel(
         .map { it.preferredSubtitleLanguage }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
 
-    suspend fun resumePosition(fileId: String): Long = playbackPositions.resumePosition(fileId)
+    /** A position asked for by the link wins once; after that the video resumes as usual. */
+    suspend fun resumePosition(fileId: String): Long {
+        val requested = requestedStart.takeIf { fileId == route.fileId }
+            ?: return playbackPositions.resumePosition(fileId)
+
+        requestedStart = null
+        return requested
+    }
 
     fun savePosition(fileId: String, positionMs: Long, durationMs: Long) =
         playbackPositions.save(fileId, positionMs, durationMs)

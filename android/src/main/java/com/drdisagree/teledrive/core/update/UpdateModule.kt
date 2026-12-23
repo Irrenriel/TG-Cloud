@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.core.update
 
 import com.drdisagree.teledrive.BuildConfig
@@ -7,6 +8,7 @@ import org.koin.dsl.module
 
 val updateModule = module {
     single { UpdateChecker(BuildConfig.VERSION_NAME) }
+    single<AppUpdater> { NoAppUpdater }
     singleOf(::UpdateNotices)
     workerOf(::UpdateCheckWorker)
 }

@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.core.telegram
 
 import com.drdisagree.teledrive.core.common.SafeLog
@@ -658,7 +659,20 @@ class DesktopTelegramClient(
         return downloaded.local?.path?.takeIf { it.isNotEmpty() && File(it).exists() }
     }
 
-    override suspend fun chatExists(chatId: Long): Boolean? = try {
+    /**
+     * TDLib also answers 400 for a chat it has not loaded yet, and callers forget a missing drive,
+     * so "gone" has to survive loading the chat list.
+     */
+    override suspend fun chatExists(chatId: Long): Boolean? {
+        val first = lookUpChat(chatId)
+        if (first != false) return first
+
+        loadEveryChat(TdApi.ChatListMain())
+        loadEveryChat(TdApi.ChatListArchive())
+        return lookUpChat(chatId)
+    }
+
+    private suspend fun lookUpChat(chatId: Long): Boolean? = try {
         awaitAuthorized()
         val chat = send<TdApi.Chat>(TdApi.GetChat(chatId))
         val type = chat.type as? TdApi.ChatTypeSupergroup
@@ -675,6 +689,7 @@ class DesktopTelegramClient(
             }
         }
     } catch (e: TelegramException) {
+        SafeLog.w(TAG, "Drive lookup failed: ${e.code} ${e.message}")
         if (e.code == 400) false else null
     }
 
@@ -740,10 +755,14 @@ class DesktopTelegramClient(
                 val chat = send<TdApi.Chat>(TdApi.GetChat(chatId))
                 val type = chat.type as? TdApi.ChatTypeSupergroup ?: return@runCatchingCancellable null
                 if (!type.isChannel) return@runCatchingCancellable null
-                if (!isOwnPrivateChannel(type.supergroupId)) return@runCatchingCancellable null
-                if (!isDriveTitle(chat.title) && !hasStorageMarker(type.supergroupId)) {
-                    return@runCatchingCancellable null
+                val channel = send(TdApi.GetSupergroup(type.supergroupId))
+                val usable = when {
+                    DriveAccess.isOwn(channel) ->
+                        isDriveTitle(chat.title) || hasStorageMarker(type.supergroupId)
+
+                    else -> DriveAccess.isShared(channel) && hasStorageMarker(type.supergroupId)
                 }
+                if (!usable) return@runCatchingCancellable null
 
                 StorageChannel(
                     chatId = chatId,
@@ -791,9 +810,7 @@ class DesktopTelegramClient(
         .getOrDefault(false)
 
     private suspend fun isOwnPrivateChannel(supergroupId: Long): Boolean = runCatchingCancellable {
-        val supergroup = send(TdApi.GetSupergroup(supergroupId))
-        supergroup.status is TdApi.ChatMemberStatusCreator &&
-                supergroup.usernames?.activeUsernames.isNullOrEmpty()
+        DriveAccess.isOwn(send(TdApi.GetSupergroup(supergroupId)))
     }.getOrDefault(false)
 
     private suspend fun writeMarker(chatId: Long, description: String) {

@@ -1,7 +1,8 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
-    <string name="app_already_running">TeleDrive läuft bereits.</string>
+    <string name="app_name">TG-Cloud</string>
+    <string name="app_already_running">TG-Cloud läuft bereits.</string>
 
     <!-- Navigation -->
     <string name="nav_files">Dateien</string>
@@ -75,11 +76,11 @@
     <string name="transfer_error_verify_failed">Die heruntergeladene Datei stimmt nicht mit dem Original überein. Laden Sie sie erneut herunter.</string>
     <string name="transfer_error_unexpected">Die Übertragung wurde wegen eines unerwarteten Fehlers gestoppt. Versuchen Sie es erneut.</string>
     <string name="transfer_error_destination_full">Nicht genug freier Speicher am Download-Speicherort. Benötigt: %1$s.</string>
-    <string name="transfer_error_cache_full">Nicht genug freier Speicher für die temporären Dateien von TeleDrive. Benötigt: %1$s.</string>
-    <string name="tray_open">TeleDrive öffnen</string>
+    <string name="transfer_error_cache_full">Nicht genug freier Speicher für die temporären Dateien von TG-Cloud. Benötigt: %1$s.</string>
+    <string name="tray_open">TG-Cloud öffnen</string>
     <string name="tray_back_up_now">Jetzt sichern</string>
     <string name="tray_quit">Beenden</string>
-    <string name="tray_running_title">TeleDrive läuft weiter</string>
+    <string name="tray_running_title">TG-Cloud läuft weiter</string>
     <string name="tray_running_message">Sicherungen und Übertragungen laufen im Hintergrund weiter. Öffnen oder beenden Sie die App über das Symbol im Infobereich.</string>
     <string name="tray_update_message">%1$s %2$s kann heruntergeladen werden</string>
     <string name="tray_update_title">Update verfügbar</string>

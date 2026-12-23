@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.components
 
 import androidx.compose.foundation.background
@@ -71,7 +72,7 @@ fun FolderRow(
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest),
             contentAlignment = Alignment.Center
         ) {
-            FolderGlyph(icon = folder.icon)
+            FolderCover(folder = folder, iconSize = 24.dp, modifier = Modifier.matchParentSize())
 
             if (checked) {
                 Icon(

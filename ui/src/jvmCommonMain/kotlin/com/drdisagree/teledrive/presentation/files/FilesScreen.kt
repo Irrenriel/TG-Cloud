@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.files
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Article
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Archive
@@ -29,6 +31,8 @@ import androidx.compose.material.icons.filled.DriveFileRenameOutline
 import androidx.compose.material.icons.filled.DriveFolderUpload
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.HideImage
+import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.OfflinePin
 import androidx.compose.material.icons.filled.Palette
@@ -116,6 +120,8 @@ import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
 import com.drdisagree.teledrive.presentation.files.components.Breadcrumbs
 import com.drdisagree.teledrive.presentation.files.components.FilesContent
+import com.drdisagree.teledrive.presentation.files.components.FolderPageContent
+import com.drdisagree.teledrive.presentation.files.components.PageActions
 import com.drdisagree.teledrive.presentation.files.fab.FilesFabBinding
 import com.drdisagree.teledrive.presentation.files.fab.LocalFilesFab
 import com.drdisagree.teledrive.presentation.navigation.FabBottomBarInset
@@ -152,6 +158,8 @@ import com.drdisagree.teledrive.resources.common_share
 import com.drdisagree.teledrive.resources.common_storage_actions
 import com.drdisagree.teledrive.resources.common_upload
 import com.drdisagree.teledrive.resources.files
+import com.drdisagree.teledrive.resources.cover_remove
+import com.drdisagree.teledrive.resources.cover_set
 import com.drdisagree.teledrive.resources.files_add_files
 import com.drdisagree.teledrive.resources.files_add_folder
 import com.drdisagree.teledrive.resources.files_archive
@@ -193,6 +201,8 @@ import com.drdisagree.teledrive.resources.files_sort
 import com.drdisagree.teledrive.resources.info_details
 import com.drdisagree.teledrive.resources.note_edit_action
 import com.drdisagree.teledrive.resources.note_new
+import com.drdisagree.teledrive.resources.page_create
+import com.drdisagree.teledrive.resources.page_remove
 import com.drdisagree.teledrive.resources.preview_remove_favorites
 import com.drdisagree.teledrive.resources.preview_share_chooser_title
 import java.io.File
@@ -229,6 +239,12 @@ fun FilesScreen(
     val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
     val allSelected by viewModel.allSelected.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val pageFiles by viewModel.pageFiles.collectAsStateWithLifecycle()
+    val pageAsFiles by viewModel.pageAsFiles.collectAsStateWithLifecycle()
+    val pagesSupported = LocalPlatformCapabilities.current.supportsFolderPages
+    val isPage = pagesSupported && state.page != null
+    val showPage = isPage && !pageAsFiles
+    var arrangingPage by remember { mutableStateOf(false) }
 
     var showCreateFolder by remember { mutableStateOf(false) }
     var confirmDeleteLocal by remember { mutableStateOf(false) }
@@ -404,6 +420,28 @@ fun FilesScreen(
                         icon = Icons.Filled.Palette
                     ) { iconTarget = soleFolder }
                 )
+
+                if (pagesSupported && soleFolder.cover != null) {
+                    add(
+                        MenuAction(
+                            label = stringResource(Res.string.cover_remove),
+                            icon = Icons.Filled.HideImage
+                        ) { viewModel.setFolderCover(soleFolder.id, null) }
+                    )
+                }
+            }
+
+            val openFolder = state.folderId
+            val soleFile = state.selection.singleOrNull()
+                ?.takeIf { state.selectionCount == 1 && state.capabilities.canBeCover }
+            if (pagesSupported && openFolder != null && soleFile != null) {
+                val isCover = soleFile == state.cover
+                add(
+                    MenuAction(
+                        label = stringResource(if (isCover) Res.string.cover_remove else Res.string.cover_set),
+                        icon = if (isCover) Icons.Filled.HideImage else Icons.Filled.Image
+                    ) { viewModel.setFolderCover(openFolder, soleFile.takeUnless { isCover }) }
+                )
             }
 
             if (filesOnly) {
@@ -496,7 +534,12 @@ fun FilesScreen(
         MenuAction(
             label = stringResource(Res.string.note_new),
             icon = Icons.Filled.EditNote
-        ) { onNewNote(state.folderId) }
+        ) { onNewNote(state.folderId) },
+        MenuAction(
+            label = stringResource(if (isPage) Res.string.page_remove else Res.string.page_create),
+            icon = Icons.AutoMirrored.Filled.Article
+        ) { if (isPage) viewModel.removePage() else viewModel.createPage() }
+            .takeIf { pagesSupported && state.folderId != null }
     )
 
     val gridState = rememberLazyGridState()
@@ -735,6 +778,17 @@ fun FilesScreen(
                                                 onRefresh = viewModel::refresh
                                             )
 
+                                            if (pagesSupported && state.folderId != null) {
+                                                PageActions(
+                                                    isPage = isPage,
+                                                    showPage = showPage,
+                                                    arranging = arrangingPage,
+                                                    onCreate = viewModel::createPage,
+                                                    onShowPage = { viewModel.showPageAsFiles(!it) },
+                                                    onArrange = { arrangingPage = it }
+                                                )
+                                            }
+
                                             IconTooltip(label = stringResource(Res.string.files_search)) {
                                                 IconButton(onClick = { onOpenSearch(state.folderId) }) {
                                                     Icon(
@@ -822,6 +876,26 @@ fun FilesScreen(
                                 ),
                                 horizontalSpacing = 10.dp,
                                 verticalSpacing = 10.dp
+                            )
+                        } else if (showPage) {
+                            FolderPageContent(
+                                title = state.folderName.resolve(),
+                                folders = state.folders,
+                                files = pageFiles,
+                                arranging = arrangingPage,
+                                padding = PaddingValues(
+                                    top = contentTop,
+                                    bottom = padding.calculateBottomPadding() +
+                                            LocalBottomBarInset.current
+                                ),
+                                readNote = viewModel::readNote,
+                                onOpenFolder = onOpenFolder,
+                                onOpenFile = { onOpenFile(it, state.previewSequence) },
+                                onOpenVideoAt = { id, position ->
+                                    onOpenFile(id, state.previewSequence.copy(startAtMs = position))
+                                },
+                                onEditNote = onEditNote,
+                                onMove = viewModel::movePageBlock
                             )
                         } else {
                             Box(modifier = Modifier.fillMaxSize()) {

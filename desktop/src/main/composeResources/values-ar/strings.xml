@@ -1,7 +1,8 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
-    <string name="app_already_running">TeleDrive قيد التشغيل بالفعل.</string>
+    <string name="app_name">TG-Cloud</string>
+    <string name="app_already_running">TG-Cloud قيد التشغيل بالفعل.</string>
 
     <!-- Navigation -->
     <string name="nav_files">الملفات</string>
@@ -75,11 +76,11 @@
     <string name="transfer_error_verify_failed">الملف المنزّل لا يطابق الملف الأصلي. حاول تنزيله مجددًا.</string>
     <string name="transfer_error_unexpected">توقف النقل بسبب خطأ غير متوقع. حاول مجددًا.</string>
     <string name="transfer_error_destination_full">لا توجد مساحة كافية حيث تُحفظ التنزيلات. المطلوب %1$s.</string>
-    <string name="transfer_error_cache_full">لا توجد مساحة كافية لملفات TeleDrive المؤقتة. المطلوب %1$s.</string>
-    <string name="tray_open">فتح TeleDrive</string>
+    <string name="transfer_error_cache_full">لا توجد مساحة كافية لملفات TG-Cloud المؤقتة. المطلوب %1$s.</string>
+    <string name="tray_open">فتح TG-Cloud</string>
     <string name="tray_back_up_now">النسخ الاحتياطي الآن</string>
     <string name="tray_quit">خروج</string>
-    <string name="tray_running_title">TeleDrive لا يزال قيد التشغيل</string>
+    <string name="tray_running_title">TG-Cloud لا يزال قيد التشغيل</string>
     <string name="tray_running_message">يستمر النسخ الاحتياطي والنقل في الخلفية. استخدم أيقونة شريط النظام للفتح أو الخروج.</string>
     <string name="tray_update_message">%1$s %2$s جاهز للتنزيل</string>
     <string name="tray_update_title">يتوفر تحديث</string>

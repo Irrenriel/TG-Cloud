@@ -1,7 +1,8 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
-    <string name="app_already_running">TeleDrive zaten çalışıyor.</string>
+    <string name="app_name">TG-Cloud</string>
+    <string name="app_already_running">TG-Cloud zaten çalışıyor.</string>
 
     <!-- Navigation -->
     <string name="nav_files">Dosyalar</string>
@@ -75,11 +76,11 @@
     <string name="transfer_error_verify_failed">İndirilen dosya orijinaliyle eşleşmiyor. Tekrar indirmeyi deneyin.</string>
     <string name="transfer_error_unexpected">Aktarım beklenmedik bir hata nedeniyle durdu. Tekrar deneyin.</string>
     <string name="transfer_error_destination_full">İndirmelerin kaydedildiği yerde yeterli boş alan yok. %1$s gerekli.</string>
-    <string name="transfer_error_cache_full">TeleDrive'ın geçici dosyaları için yeterli boş alan yok. %1$s gerekli.</string>
-    <string name="tray_open">TeleDrive'ı aç</string>
+    <string name="transfer_error_cache_full">TG-Cloud'ın geçici dosyaları için yeterli boş alan yok. %1$s gerekli.</string>
+    <string name="tray_open">TG-Cloud'ı aç</string>
     <string name="tray_back_up_now">Şimdi yedekle</string>
     <string name="tray_quit">Çık</string>
-    <string name="tray_running_title">TeleDrive hâlâ çalışıyor</string>
+    <string name="tray_running_title">TG-Cloud hâlâ çalışıyor</string>
     <string name="tray_running_message">Yedeklemeler ve aktarımlar arka planda sürer. Açmak veya çıkmak için tepsi simgesini kullanın.</string>
     <string name="tray_update_message">%1$s %2$s indirilmeye hazır</string>
     <string name="tray_update_title">Güncelleme var</string>

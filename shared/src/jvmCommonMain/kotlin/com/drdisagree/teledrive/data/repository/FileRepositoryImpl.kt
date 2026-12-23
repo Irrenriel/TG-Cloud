@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.data.repository
 
 import androidx.paging.Pager
@@ -32,6 +33,8 @@ import com.drdisagree.teledrive.data.local.dao.FolderDao
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.FolderEntity
 import com.drdisagree.teledrive.data.mapper.toDomain
+import com.drdisagree.teledrive.data.remote.telegram.FolderCoverCodec
+import com.drdisagree.teledrive.data.remote.telegram.FolderPageCodec
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import com.drdisagree.teledrive.domain.model.BackupState
@@ -40,6 +43,7 @@ import com.drdisagree.teledrive.domain.model.DriveFolder
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.FolderPage
 import com.drdisagree.teledrive.domain.model.GalleryDay
 import com.drdisagree.teledrive.domain.model.GalleryEntry
 import com.drdisagree.teledrive.domain.model.LinkMetadata
@@ -615,6 +619,18 @@ class FileRepositoryImpl(
 
     override suspend fun setFolderIcon(id: String, icon: String?) {
         folderDao.setIcon(id, icon, System.currentTimeMillis())
+        markFolderStateDirty()
+    }
+
+    override suspend fun setFolderPage(id: String, page: FolderPage?) {
+        val folder = folderDao.byId(id) ?: return
+        folderDao.setExtra(id, FolderPageCodec.write(folder.extra, page), System.currentTimeMillis())
+        markFolderStateDirty()
+    }
+
+    override suspend fun setFolderCover(id: String, fileId: String?) {
+        val folder = folderDao.byId(id) ?: return
+        folderDao.setExtra(id, FolderCoverCodec.write(folder.extra, fileId), System.currentTimeMillis())
         markFolderStateDirty()
     }
 

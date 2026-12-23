@@ -1,3 +1,4 @@
+# Modified for TG-Cloud, a fork of TeleDrive.
 name: Bug report
 description: Something works incorrectly or crashes
 labels: ["bug"]
@@ -13,9 +14,9 @@ body:
     attributes:
       label: Before reporting
       options:
-        - label: I searched [existing issues](https://github.com/Mahmud0808/TeleDrive/issues?q=is%3Aissue) and this is not a duplicate
+        - label: I searched [existing issues](https://github.com/Irrenriel/TG-Cloud/issues?q=is%3Aissue) and this is not a duplicate
           required: true
-        - label: I am on the latest [release](https://github.com/Mahmud0808/TeleDrive/releases/latest)
+        - label: I am on the latest [release](https://github.com/Irrenriel/TG-Cloud/releases/latest)
           required: true
 
   - type: textarea
@@ -63,17 +64,16 @@ body:
     id: version
     attributes:
       label: App version
-      description: Settings, About. Include the ABI you downloaded.
-      placeholder: 1.1, arm64-v8a
+      description: Settings, About.
+      placeholder: 1.9.0
     validations:
       required: true
 
   - type: input
     id: device
     attributes:
-      label: Device, Android version and ROM
-      description: Say so if you use a custom ROM, it matters more often than you would think.
-      placeholder: Pixel 8, Android 16, stock
+      label: Windows version
+      placeholder: Windows 11 Pro, 25H2
     validations:
       required: true
 
@@ -88,26 +88,13 @@ body:
     validations:
       required: true
 
-  - type: dropdown
-    id: restored
-    attributes:
-      label: Was this install restored or copied from another device
-      description: Root backup tools such as Swift Backup cannot carry the keys TeleDrive relies on.
-      options:
-        - "No, a normal install"
-        - "Yes, restored with a backup tool"
-        - Not sure
-    validations:
-      required: true
-
   - type: textarea
     id: logs
     attributes:
       label: Logs
       description: |
-        Turn on Debug logging in Settings, Advanced, reproduce the problem, then
-        capture a log with an app such as Logcat Reader or LogFox and paste it here.
-        For a crash, the stack trace alone is enough.
+        Turn on Debug logging in Settings, Advanced, reproduce the problem and attach the log.
+        Check it for personal data first: this page is public.
       render: text
 
   - type: textarea

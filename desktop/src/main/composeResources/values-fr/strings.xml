@@ -1,7 +1,8 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
-    <string name="app_already_running">TeleDrive est déjà en cours d'exécution.</string>
+    <string name="app_name">TG-Cloud</string>
+    <string name="app_already_running">TG-Cloud est déjà en cours d'exécution.</string>
 
     <!-- Navigation -->
     <string name="nav_files">Fichiers</string>
@@ -75,11 +76,11 @@
     <string name="transfer_error_verify_failed">Le fichier téléchargé ne correspond pas à l'original. Essayez de le télécharger à nouveau.</string>
     <string name="transfer_error_unexpected">Le transfert s'est arrêté à cause d'une erreur inattendue. Réessayez.</string>
     <string name="transfer_error_destination_full">Espace libre insuffisant à l'emplacement des téléchargements. %1$s nécessaires.</string>
-    <string name="transfer_error_cache_full">Espace libre insuffisant pour les fichiers temporaires de TeleDrive. %1$s nécessaires.</string>
-    <string name="tray_open">Ouvrir TeleDrive</string>
+    <string name="transfer_error_cache_full">Espace libre insuffisant pour les fichiers temporaires de TG-Cloud. %1$s nécessaires.</string>
+    <string name="tray_open">Ouvrir TG-Cloud</string>
     <string name="tray_back_up_now">Sauvegarder maintenant</string>
     <string name="tray_quit">Quitter</string>
-    <string name="tray_running_title">TeleDrive est toujours en cours d'exécution</string>
+    <string name="tray_running_title">TG-Cloud est toujours en cours d'exécution</string>
     <string name="tray_running_message">Les sauvegardes et transferts continuent en arrière-plan. Utilisez l'icône de la zone de notification pour ouvrir ou quitter.</string>
     <string name="tray_update_message">%1$s %2$s est prêt à être téléchargé</string>
     <string name="tray_update_title">Mise à jour disponible</string>

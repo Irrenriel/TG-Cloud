@@ -1,5 +1,6 @@
+# Modified for TG-Cloud, a fork of TeleDrive.
 name: Feature request
-description: Suggest something TeleDrive should do
+description: Suggest something TG-Cloud should do
 labels: ["enhancement"]
 body:
   - type: checkboxes
@@ -7,7 +8,7 @@ body:
     attributes:
       label: Before requesting
       options:
-        - label: I searched [existing issues](https://github.com/Mahmud0808/TeleDrive/issues?q=is%3Aissue) and this is not a duplicate
+        - label: I searched [existing issues](https://github.com/Irrenriel/TG-Cloud/issues?q=is%3Aissue) and this is not a duplicate
           required: true
 
   - type: textarea
@@ -23,7 +24,7 @@ body:
   - type: textarea
     id: idea
     attributes:
-      label: What would you like TeleDrive to do
+      label: What would you like TG-Cloud to do
       placeholder: |
         Remember where a video was stopped and offer to resume from there.
     validations:

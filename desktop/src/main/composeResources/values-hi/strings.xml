@@ -1,7 +1,8 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
-    <string name="app_already_running">TeleDrive पहले से चल रहा है।</string>
+    <string name="app_name">TG-Cloud</string>
+    <string name="app_already_running">TG-Cloud पहले से चल रहा है।</string>
 
     <!-- Navigation -->
     <string name="nav_files">फ़ाइलें</string>
@@ -75,11 +76,11 @@
     <string name="transfer_error_verify_failed">डाउनलोड की गई फ़ाइल मूल फ़ाइल से मेल नहीं खाती। इसे फिर से डाउनलोड करके देखें।</string>
     <string name="transfer_error_unexpected">किसी गड़बड़ी की वजह से ट्रांसफ़र रुक गया। फिर कोशिश करें।</string>
     <string name="transfer_error_destination_full">जहां डाउनलोड सेव होते हैं वहां जगह कम है। %1$s चाहिए।</string>
-    <string name="transfer_error_cache_full">TeleDrive की अस्थायी फ़ाइलों के लिए जगह कम है। %1$s चाहिए।</string>
-    <string name="tray_open">TeleDrive खोलें</string>
+    <string name="transfer_error_cache_full">TG-Cloud की अस्थायी फ़ाइलों के लिए जगह कम है। %1$s चाहिए।</string>
+    <string name="tray_open">TG-Cloud खोलें</string>
     <string name="tray_back_up_now">अभी बैकअप लें</string>
     <string name="tray_quit">बंद करें</string>
-    <string name="tray_running_title">TeleDrive अभी भी चल रहा है</string>
+    <string name="tray_running_title">TG-Cloud अभी भी चल रहा है</string>
     <string name="tray_running_message">बैकअप और ट्रांसफ़र बैकग्राउंड में चलते रहते हैं। खोलने या बंद करने के लिए ट्रे आइकन इस्तेमाल करें।</string>
     <string name="tray_update_message">%1$s %2$s डाउनलोड के लिए तैयार है</string>
     <string name="tray_update_title">अपडेट उपलब्ध है</string>

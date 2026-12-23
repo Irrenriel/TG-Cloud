@@ -1,7 +1,9 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.files
 
 import com.drdisagree.teledrive.domain.model.DriveFolder
 import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.FolderPage
 import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.presentation.common.UiText
@@ -23,6 +25,8 @@ data class FilesUiState(
     val showArchived: Boolean = false,
     val loaded: Boolean = false,
     val folderGone: Boolean = false,
+    val page: FolderPage? = null,
+    val cover: String? = null,
     val capabilities: SelectionCapabilities = SelectionCapabilities()
 ) {
     val previewSequence: PreviewSequence

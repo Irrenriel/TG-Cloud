@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.core.update
 
 import kotlinx.serialization.SerialName
@@ -9,5 +10,6 @@ internal data class GitHubRelease(
     @SerialName("html_url") val pageUrl: String,
     val body: String? = null,
     val draft: Boolean = false,
-    @SerialName("prerelease") val preRelease: Boolean = false
+    @SerialName("prerelease") val preRelease: Boolean = false,
+    val assets: List<GitHubAsset> = emptyList()
 )

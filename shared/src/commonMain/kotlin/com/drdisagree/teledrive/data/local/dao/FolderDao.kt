@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.data.local.dao
 
 import androidx.room.Dao
@@ -271,6 +272,9 @@ interface FolderDao {
 
     @Query("UPDATE folders SET icon = :icon, changedAt = :changedAt WHERE id = :id")
     suspend fun setIcon(id: String, icon: String?, changedAt: Long)
+
+    @Query("UPDATE folders SET extra = :extra, changedAt = :changedAt WHERE id = :id")
+    suspend fun setExtra(id: String, extra: String?, changedAt: Long)
 
     @Query(
         """UPDATE folders SET trashedAt = :trashedAt, preTrashParentId = parentId, parentId = NULL,

@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.components
 
 import androidx.compose.foundation.layout.Box
@@ -19,7 +20,9 @@ import com.drdisagree.teledrive.presentation.components.glass.GlassAlertDialog
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.about_update_download
 import com.drdisagree.teledrive.resources.about_update_from
+import com.drdisagree.teledrive.resources.about_update_install
 import com.drdisagree.teledrive.resources.about_update_later
+import com.drdisagree.teledrive.resources.about_update_on_exit
 import com.drdisagree.teledrive.resources.about_update_title
 import com.drdisagree.teledrive.core.update.AppRelease
 import com.drdisagree.teledrive.presentation.common.MarkdownText
@@ -30,6 +33,7 @@ fun UpdateDialog(
     currentVersion: String,
     onOpenUrl: (String) -> Unit,
     onDownload: () -> Unit,
+    onInstall: () -> Unit,
     onDismiss: () -> Unit
 ) {
     GlassAlertDialog(
@@ -51,6 +55,14 @@ fun UpdateDialog(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
 
+                        if (release.readyToInstall) {
+                            Text(
+                                text = stringResource(Res.string.about_update_on_exit),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
                         if (release.notes.isNotBlank()) {
                             Spacer(Modifier.height(12.dp))
                             MarkdownText(
@@ -66,9 +78,7 @@ fun UpdateDialog(
         },
         confirmButton = {
             FocusRingHost {
-                Button(onClick = onDownload, shapes = ButtonDefaults.shapes()) {
-                    Text(stringResource(Res.string.about_update_download))
-                }
+                UpdateButton(release.readyToInstall, onInstall, onDownload)
             }
         },
         dismissButton = {
@@ -79,4 +89,16 @@ fun UpdateDialog(
             }
         }
     )
+}
+
+@Composable
+private fun UpdateButton(readyToInstall: Boolean, onInstall: () -> Unit, onDownload: () -> Unit) {
+    val label = if (readyToInstall) Res.string.about_update_install else Res.string.about_update_download
+
+    Button(
+        onClick = if (readyToInstall) onInstall else onDownload,
+        shapes = ButtonDefaults.shapes()
+    ) {
+        Text(stringResource(label))
+    }
 }

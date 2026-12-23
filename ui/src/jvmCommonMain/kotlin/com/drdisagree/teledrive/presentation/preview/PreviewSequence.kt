@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.preview
 
 import com.drdisagree.teledrive.domain.model.FileCategory
@@ -18,7 +19,8 @@ data class PreviewSequence(
     val showHidden: Boolean = false,
     val showArchived: Boolean = false,
     val sortField: FileSortField = FileSortField.NAME,
-    val sortDirection: SortDirection = SortDirection.ASCENDING
+    val sortDirection: SortDirection = SortDirection.ASCENDING,
+    val startAtMs: Long = Route.Preview.RESUME
 ) {
 
     fun routeFor(fileId: String): Route.Preview = Route.Preview(
@@ -35,7 +37,8 @@ data class PreviewSequence(
         showHidden = showHidden,
         showArchived = showArchived,
         sortField = sortField.name,
-        sortDescending = sortDirection == SortDirection.DESCENDING
+        sortDescending = sortDirection == SortDirection.DESCENDING,
+        startAtMs = startAtMs
     )
 }
 

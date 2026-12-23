@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 import java.net.URI
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
@@ -310,7 +311,11 @@ compose.desktop {
             targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb, TargetFormat.Dmg)
             appResourcesRootDir.set(layout.buildDirectory.dir("appResources"))
 
-            packageName = if (ciBuild) "TeleDrive CI" else "TeleDrive"
+            packageName = when {
+                !System.getProperty("os.name").startsWith("Windows") -> "TeleDrive"
+                ciBuild -> "TG-Cloud CI"
+                else -> "TG-Cloud"
+            }
             packageVersion = libs.versions.appVersion.get()
                 .split(".")
                 .let { parts -> (parts + List(3) { "0" }).take(3) }
@@ -327,20 +332,20 @@ compose.desktop {
                 "jdk.unsupported"
             )
 
-            vendor = "DrDisagree"
+            vendor = "Irrenriel"
             licenseFile.set(rootProject.file("LICENSE"))
 
             windows {
                 iconFile.set(project.file("icons/TeleDrive.ico"))
                 perUserInstall = true
-                menuGroup = "TeleDrive"
+                menuGroup = "TG-Cloud"
                 shortcut = true
                 dirChooser = true
 
                 upgradeUuid = if (ciBuild) {
-                    "a24fac52-b5a7-4568-ab3e-4fb00b68c1e3"
+                    "8f0c0a53-6b0e-4e1c-9d52-3f5e7a1c2b94"
                 } else {
-                    "b7e35f74-33a4-43d9-98b1-84babb95f8a7"
+                    "4d2b7e16-91c8-4a7f-b3e5-c60d8f2a7e39"
                 }
             }
 

@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.presentation.components
 
 import com.drdisagree.teledrive.core.files.MimeTypes
@@ -10,6 +11,7 @@ data class SelectionCapabilities(
     val anyNotAvailableOffline: Boolean = false,
     val anyUnfavorited: Boolean = false,
     val canEditNote: Boolean = false,
+    val canBeCover: Boolean = false,
     val soleLocalPath: String? = null,
     val soleFolderId: String? = null
 ) {
@@ -21,6 +23,8 @@ data class SelectionCapabilities(
             anyNotAvailableOffline = files.any { !it.isAvailableOffline },
             anyUnfavorited = files.any { !it.isFavorite },
             canEditNote = files.singleOrNull()?.let { MimeTypes.isText(it.mimeType) } == true,
+            canBeCover = files.singleOrNull()
+                ?.let { MimeTypes.isImage(it.mimeType) || MimeTypes.isVideo(it.mimeType) } == true,
             soleLocalPath = files.singleOrNull()?.localPath,
             soleFolderId = files.singleOrNull()?.takeUnless { it.isArchived }?.folderId
         )

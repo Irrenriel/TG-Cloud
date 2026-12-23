@@ -1,7 +1,8 @@
+<!-- Modified for TG-Cloud, a fork of TeleDrive. -->
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
-    <string name="app_already_running">TeleDrive đang chạy.</string>
+    <string name="app_name">TG-Cloud</string>
+    <string name="app_already_running">TG-Cloud đang chạy.</string>
 
     <!-- Navigation -->
     <string name="nav_files">Tệp</string>
@@ -75,11 +76,11 @@
     <string name="transfer_error_verify_failed">Tệp đã tải xuống không khớp với tệp gốc. Hãy thử tải xuống lại.</string>
     <string name="transfer_error_unexpected">Lượt truyền đã dừng do lỗi không mong muốn. Hãy thử lại.</string>
     <string name="transfer_error_destination_full">Không đủ dung lượng trống ở nơi lưu tải xuống. Cần %1$s.</string>
-    <string name="transfer_error_cache_full">Không đủ dung lượng trống cho tệp tạm của TeleDrive. Cần %1$s.</string>
-    <string name="tray_open">Mở TeleDrive</string>
+    <string name="transfer_error_cache_full">Không đủ dung lượng trống cho tệp tạm của TG-Cloud. Cần %1$s.</string>
+    <string name="tray_open">Mở TG-Cloud</string>
     <string name="tray_back_up_now">Sao lưu ngay</string>
     <string name="tray_quit">Thoát</string>
-    <string name="tray_running_title">TeleDrive vẫn đang chạy</string>
+    <string name="tray_running_title">TG-Cloud vẫn đang chạy</string>
     <string name="tray_running_message">Sao lưu và truyền tải vẫn tiếp tục trong nền. Dùng biểu tượng ở khay hệ thống để mở hoặc thoát.</string>
     <string name="tray_update_message">%1$s %2$s đã sẵn sàng để tải xuống</string>
     <string name="tray_update_title">Có bản cập nhật</string>

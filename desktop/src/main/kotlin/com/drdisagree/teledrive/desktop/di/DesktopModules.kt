@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.desktop.di
 
 import androidx.datastore.core.DataStore
@@ -46,6 +47,7 @@ import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
 import com.drdisagree.teledrive.core.transfer.TransferErrorMessages
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.core.transfer.transferEngineModule
+import com.drdisagree.teledrive.core.update.AppUpdater
 import com.drdisagree.teledrive.core.update.UpdateChecker
 import com.drdisagree.teledrive.core.update.UpdateNotices
 import com.drdisagree.teledrive.data.local.database.MIGRATION_10_11
@@ -112,11 +114,14 @@ import com.drdisagree.teledrive.desktop.transfer.DesktopMaintenanceScheduler
 import com.drdisagree.teledrive.desktop.transfer.DesktopTransferErrorMessages
 import com.drdisagree.teledrive.desktop.transfer.DesktopTransferScheduler
 import com.drdisagree.teledrive.desktop.tray.DesktopBackgroundPolicy
+import com.drdisagree.teledrive.desktop.update.DesktopAppUpdater
+import com.drdisagree.teledrive.desktop.update.WindowsInstallerLauncher
 import com.drdisagree.teledrive.domain.usecase.useCaseModule
 import com.drdisagree.teledrive.presentation.di.sharedUiModule
 import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.PowerSaveMonitor
 import com.drdisagree.teledrive.presentation.platform.StandardFolderPaths
+import com.sun.jna.Platform
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import okio.Path.Companion.toOkioPath
@@ -153,6 +158,14 @@ val desktopModule = module {
     singleOf(::ProxyProbe)
     singleOf(::AppLockManager)
     single { UpdateChecker(BuildInfo.VERSION) }
+    single {
+        val executable = System.getProperty("jpackage.app-path")?.let(::File)?.takeIf(File::isFile)
+        DesktopAppUpdater(
+            directory = File(get<AppStoragePaths>().cacheDir, "updates"),
+            currentVersion = BuildInfo.VERSION,
+            launcher = executable?.takeIf { Platform.isWindows() }?.let(::WindowsInstallerLauncher)
+        )
+    } bind AppUpdater::class
     singleOf(::UpdateNotices)
     singleOf(::DesktopPermissionChecker) bind PermissionChecker::class
     singleOf(::DesktopStandardFolderPaths) bind StandardFolderPaths::class

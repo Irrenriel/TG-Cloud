@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.domain.repository
 
 import androidx.paging.PagingData
@@ -7,6 +8,7 @@ import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.FolderPage
 import com.drdisagree.teledrive.domain.model.GalleryDay
 import com.drdisagree.teledrive.domain.model.GalleryEntry
 import com.drdisagree.teledrive.domain.model.LinkMetadata
@@ -115,6 +117,12 @@ interface FileRepository {
     suspend fun setFolderArchived(id: String, archived: Boolean)
 
     suspend fun setFolderIcon(id: String, icon: String?)
+
+    /** Null turns the page back into a plain folder. */
+    suspend fun setFolderPage(id: String, page: FolderPage?)
+
+    /** Null brings the folder icon back. */
+    suspend fun setFolderCover(id: String, fileId: String?)
 
     suspend fun setFolderAvailableOffline(id: String, available: Boolean)
 
