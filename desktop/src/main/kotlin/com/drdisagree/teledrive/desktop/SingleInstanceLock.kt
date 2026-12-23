@@ -1,3 +1,4 @@
+// Modified for TG-Cloud, a fork of TeleDrive.
 package com.drdisagree.teledrive.desktop
 
 import java.io.File
@@ -9,8 +10,6 @@ import java.nio.file.StandardOpenOption
  * process, even after a crash.
  */
 class SingleInstanceLock(private val directory: File) {
-
-    private var channel: FileChannel? = null
 
     fun acquire(): Boolean = runCatching {
         directory.mkdirs()
@@ -26,12 +25,15 @@ class SingleInstanceLock(private val directory: File) {
             opened.close()
             false
         } else {
-            channel = opened
+            held += opened
             true
         }
     }.getOrDefault(true)
 
     private companion object {
         const val LOCK_FILE = "app.lock"
+
+        /** A channel nobody refers to is garbage collected, and that would open the lock. */
+        val held = mutableListOf<FileChannel>()
     }
 }
